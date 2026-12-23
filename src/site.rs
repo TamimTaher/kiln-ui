@@ -20,6 +20,7 @@ use crate::pages::{
 use crate::ui::button::*;
 use crate::ui::clipboard::CopyButton;
 use crate::ui::dropdown_menu::{DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger};
+use crate::ui::github_stars_button::GithubStarsButton;
 use leptos::context::Provider;
 use leptos::either::Either;
 use leptos::prelude::*;
@@ -733,10 +734,13 @@ fn Header() -> impl IntoView {
                 </span>
                 <span class="font-semibold">{NAME}</span>
             </a>
-            <span class="rounded-full border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
+            <span class="hidden rounded-full border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground min-[480px]:inline">
                 "v0.1 preview"
             </span>
-            <div class="ml-auto">
+            <div class="ml-auto flex items-center gap-2">
+                <GithubStarsButton repo="TamimTaher/kiln-ui" count_up=false>
+                    <span>"Star"<span aria-hidden="true" class="hidden min-[380px]:inline">" on GitHub"</span></span>
+                </GithubStarsButton>
                 <Button
                     variant=Variant::Ghost
                     size=Size::Icon
