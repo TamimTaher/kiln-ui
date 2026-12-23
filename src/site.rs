@@ -624,7 +624,7 @@ pub fn App() -> impl IntoView {
     }
 }
 
-/// The header, the sidebar and the page; an example, block or template
+/// The header, the sidebar and the page; an example or block
 /// opened on its own (under `/view/`) gets the whole window instead.
 #[component]
 fn Layout() -> impl IntoView {
@@ -645,7 +645,6 @@ fn Layout() -> impl IntoView {
                 <Route path=path!("/:slug") view=DocPage />
                 <Route path=path!("/examples/:slug") view=|| view! { <ItemPage shelf=Shelf::Examples /> } />
                 <Route path=path!("/blocks/:slug") view=|| view! { <ItemPage shelf=Shelf::Blocks /> } />
-                <Route path=path!("/templates/:slug") view=|| view! { <ItemPage shelf=Shelf::Templates /> } />
                 <Route path=path!("/view/:shelf/:slug") view=Alone />
             </Routes>
         </div>
@@ -678,9 +677,6 @@ fn DocPage() -> impl IntoView {
         if slug == "blocks" {
             return view! { <ShelfIndex shelf=Shelf::Blocks /> }.into_any();
         }
-        if slug == "templates" {
-            return view! { <ShelfIndex shelf=Shelf::Templates /> }.into_any();
-        }
         if let Some((shelf, gallery)) = gallery_at(&slug) {
             return view! { <GalleryPage shelf=shelf gallery=gallery /> }.into_any();
         }
@@ -701,6 +697,16 @@ const SOON_SECTIONS: &[(&str, &str, &str, &str)] = &[
 
 /// The bordered square a section's icon sits in.
 const SECTION_MARK: &str = "flex size-6 shrink-0 items-center justify-center rounded-[6px] border border-border bg-background text-foreground [&_svg]:size-3.5!";
+
+/// The credit and license notices that copied code carries with it.
+#[component]
+fn ThirdPartyNotice() -> impl IntoView {
+    view! {
+        "Kiln UI includes work adapted from shadcn/ui and Cult UI. Keep the "
+        <a class="underline underline-offset-4" href="/THIRD-PARTY-NOTICES.md" download="THIRD-PARTY-NOTICES.md">"third-party notices"</a>
+        " with the code you copy."
+    }
+}
 
 /// The page for a component, or a section, that is listed but not built yet.
 #[component]
@@ -778,7 +784,6 @@ enum Section {
     Examples,
     Charts,
     Blocks,
-    Templates,
 }
 
 /// The groups of the Charts section, in sidebar order.
@@ -802,7 +807,6 @@ impl Section {
             _ if slug == "charts" => Section::Charts,
             _ if slug == "examples" || slug.starts_with("examples/") || rtl_catalog::is_catalog_path(slug) => Section::Examples,
             _ if slug == "blocks" || slug.starts_with("blocks/") => Section::Blocks,
-            _ if slug == "templates" || slug.starts_with("templates/") => Section::Templates,
             Some(group) => Section::of_group(group),
             None => Section::Ui,
         }
@@ -833,7 +837,6 @@ impl Section {
             Section::Examples => "Examples",
             Section::Charts => "Charts",
             Section::Blocks => "Blocks",
-            Section::Templates => "Templates",
         }
     }
 
@@ -845,7 +848,7 @@ impl Section {
             Section::Text => TEXT_GROUPS.to_vec(),
             Section::Backgrounds => BACKGROUND_GROUPS.to_vec(),
             // Its pages are examples in galleries, not `DOCS` in groups.
-            Section::Examples | Section::Blocks | Section::Templates => Vec::new(),
+            Section::Examples | Section::Blocks => Vec::new(),
             Section::Charts => CHART_GROUPS.to_vec(),
         }
     }
@@ -860,7 +863,6 @@ impl Section {
             Section::Examples => "/examples",
             Section::Charts => "/charts",
             Section::Blocks => "/blocks",
-            Section::Templates => "/templates",
         }
     }
 
@@ -874,7 +876,6 @@ impl Section {
             Section::Examples => ("Examples", "Components put to use", LAYERS, "Filter examples"),
             Section::Charts => ("Charts", "Charts for dashboards", CHART_COLUMN, "Filter charts"),
             Section::Blocks => ("Blocks", "Page sections to build with", LAYOUT_GRID, "Filter blocks"),
-            Section::Templates => ("Templates", "Whole sites to start from", LAYOUT_TEMPLATE, "Filter templates"),
         }
     }
 
@@ -883,7 +884,6 @@ impl Section {
         match self {
             Section::Examples => return Shelf::Examples.count(),
             Section::Blocks => return Shelf::Blocks.count(),
-            Section::Templates => return Shelf::Templates.count(),
             _ => {}
         }
         self.groups().iter().map(|group| nav_entries(group).len()).sum()
@@ -916,7 +916,6 @@ fn Sidebar() -> impl IntoView {
                 Section::Buttons => view! { <ButtonsSidebar /> }.into_any(),
                 Section::Examples => view! { <ShelfSidebar shelf=Shelf::Examples /> }.into_any(),
                 Section::Blocks => view! { <ShelfSidebar shelf=Shelf::Blocks /> }.into_any(),
-                Section::Templates => view! { <ShelfSidebar shelf=Shelf::Templates /> }.into_any(),
                 section => view! { <GroupedSidebar section=section /> }.into_any(),
             }}
         </aside>
@@ -938,7 +937,7 @@ fn SidebarTop(section: Section, query: RwSignal<String>, #[prop(into)] found: Si
         let choose = move |_| {
             let path = location.pathname.get_untracked();
             let slug = path.trim_start_matches('/');
-            let on_page = ["buttons", "text", "backgrounds"].contains(&slug) || matches!(Section::of(&path), Section::Examples | Section::Blocks | Section::Templates) || DOCS.iter().any(|doc| doc.slug == slug);
+            let on_page = ["buttons", "text", "backgrounds"].contains(&slug) || matches!(Section::of(&path), Section::Examples | Section::Blocks) || DOCS.iter().any(|doc| doc.slug == slug);
             if !(Section::of(&path) == target && on_page) {
                 navigate(target.home(), Default::default());
             }
@@ -990,7 +989,6 @@ fn SidebarTop(section: Section, query: RwSignal<String>, #[prop(into)] found: Si
                 {row(Section::Examples)}
                 {row(Section::Charts)}
                 {row(Section::Blocks)}
-                {row(Section::Templates)}
                 {SOON_SECTIONS
                     .iter()
                     .map(|&(slug, name, about, icon)| {
@@ -1561,6 +1559,7 @@ fn Install(doc: Doc) -> impl IntoView {
             ().into_any(),
         ));
     }
+    steps.push((view! { <ThirdPartyNotice /> }.into_any(), ().into_any()));
 
     view! {
         <ol class="space-y-10">

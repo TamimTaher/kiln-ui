@@ -639,24 +639,6 @@ mod blocks {
     pub mod web3;
     // </blocks>
 }
-mod templates {
-    // <templates>
-    pub mod altshift;
-    pub mod arete;
-    pub mod chatly;
-    pub mod culio;
-    pub mod galileo;
-    pub mod lightbox;
-    pub mod max;
-    pub mod meeting_iq;
-    pub mod prodexa;
-    pub mod reframe;
-    pub mod solaris;
-    pub mod spherule;
-    pub mod studio_ix;
-    pub mod zel;
-    // </templates>
-}
 mod pages {
     pub mod animated_icons;
     pub mod ai_elements;

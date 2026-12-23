@@ -10,9 +10,9 @@ Kiln UI targets browser applications rendered on the client with Leptos 0.8. The
 - Gantt date labels and some drag-and-drop announcements are in English. The right-to-left examples demonstrate Arabic and Hebrew layouts. Applications should provide their own translations.
 - Browser permissions and secure contexts can affect features such as clipboard access, downloads and media playback. Test the actual deployment environment.
 
-## Examples and templates
+## Examples and blocks
 
-The examples include placeholder links, invented data and local state. A template demonstrates a single page. Connect navigation, validation, persistence, access controls and external services before using it in a live product.
+The examples include placeholder links, invented data and local state. A block shows one section of a page. Connect navigation, validation, persistence, access controls and external services before using it in a live product.
 
 The complete showcase embeds its own source for the copy and download controls. Its build size and memory use can be substantial. For a smaller application, copy only the components and prerequisites you use.
 

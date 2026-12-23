@@ -1,8 +1,8 @@
 # Kiln UI
 
-**[Live demo](https://kiln-ui.softopera-7973.chatgpt.site/)** · [Examples](https://kiln-ui.softopera-7973.chatgpt.site/examples) · [Blocks](https://kiln-ui.softopera-7973.chatgpt.site/blocks) · [Templates](https://kiln-ui.softopera-7973.chatgpt.site/templates)
+**[Live demo](https://kiln-ui.softopera-7973.chatgpt.site/)** · [Examples](https://kiln-ui.softopera-7973.chatgpt.site/examples) · [Blocks](https://kiln-ui.softopera-7973.chatgpt.site/blocks)
 
-Copyable Rust components for client-rendered [Leptos](https://leptos.dev/) apps, styled with Tailwind CSS 4. The showcase contains 429 component pages, interactive examples, page blocks and templates. Each component page includes the source, required helpers, Cargo commands and usage examples.
+Copyable Rust components for client-rendered [Leptos](https://leptos.dev/) apps, styled with Tailwind CSS 4. The showcase contains 429 component pages, interactive examples and page blocks. Each component page includes the source, required helpers, Cargo commands and usage examples.
 
 ## Run the showcase locally
 
@@ -86,6 +86,17 @@ Some examples request external images, map tiles, GitHub data or videos. Example
 
 Keep reusable code in [src/ui](src/ui), update the matching page in [src/pages](src/pages), and include all new dependencies in the installation steps. Test keyboard navigation and reduced motion where relevant. See [known limitations](LIMITATIONS.md) before adapting the demos for production.
 
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License and credits
 
-Kiln UI's original code is licensed under [Apache-2.0](LICENSE). Keep the [icon notices](LICENSES-ANIMATED-ICONS.md) with the corresponding Lucide, Feather and Hugeicons assets. Hanken Grotesk is distributed under the [SIL Open Font License 1.1](fonts/OFL.txt). The sample mountain landscape was generated for this project with OpenAI image generation. The looping ink texture is procedural. External content remains subject to its providers' terms.
+Kiln UI's original code is licensed under [Apache-2.0](LICENSE).
+
+Kiln UI builds on two MIT-licensed projects, with thanks to their authors:
+
+- [shadcn/ui](https://ui.shadcn.com) by shadcn, for component structure, styling and examples.
+- [Cult UI](https://cult-ui.com) by Jordan Gilliam and Nolly Studio, for the components and examples named `cult`.
+
+Keep the [third-party notices](THIRD-PARTY-NOTICES.md) with any code you copy from this repository. Kiln UI is not affiliated with either project.
+
+Keep the [icon notices](LICENSES-ANIMATED-ICONS.md) with the corresponding Lucide, Feather and Hugeicons assets. Hanken Grotesk is distributed under the [SIL Open Font License 1.1](fonts/OFL.txt). The sample mountain landscape was generated for this project with OpenAI image generation. The looping ink texture is procedural. External content remains subject to its providers' terms.
