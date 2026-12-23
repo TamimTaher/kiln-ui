@@ -1,0 +1,66 @@
+@keyframes cult-trace-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes cult-cursor-enter {
+  from { transform: translate(-1rem, .4rem); opacity: .3; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes cult-orb-tilt {
+  from { transform: rotate(-110deg) scale(1.25); }
+  to { transform: rotate(0) scale(1); }
+}
+
+.cult-assistant-orb {
+  background:
+    radial-gradient(ellipse at 65% 23%, #fdeca7 0%, transparent 37%),
+    radial-gradient(ellipse at 31% 78%, #2e7881 9%, transparent 60%),
+    linear-gradient(130deg, #162728, #734137 63%, #231b4e);
+}
+
+.cult-assistant-orb-shimmer {
+  background: conic-gradient(from 215deg, transparent, #ffc95b 86deg, transparent 162deg, #759fd3 241deg, transparent);
+  filter: blur(8px);
+  opacity: .7;
+  mix-blend-mode: screen;
+}
+
+.cult-assistant-orb[data-warm] {
+  background:
+    radial-gradient(ellipse at 68% 20%, #fbd2a1 0%, transparent 43%),
+    radial-gradient(ellipse at 25% 75%, #bd5878 9%, transparent 64%),
+    linear-gradient(132deg, #542e46, #a24c3d 63%, #613348);
+}
+
+.cult-assistant-orb[data-warm] .cult-assistant-orb-shimmer {
+  background: conic-gradient(from 215deg, transparent, #fef0ba 86deg, transparent 162deg, #f69bd5 241deg, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-animate] [data-cult-trace],
+  [data-animate] [data-cult-shape] > * {
+    stroke-dasharray: 100;
+    animation: cult-trace-draw 830ms ease-out both;
+  }
+
+  [data-animate] [data-cult-cursor] {
+    animation: cult-cursor-enter 600ms ease-out var(--cult-delay, 0ms) both;
+  }
+
+  [data-slot=assistant-orb][data-active] .cult-assistant-orb-shimmer {
+    animation: cult-orb-tilt 800ms ease-out both;
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-slot=shape-illustration][data-animate]:not([data-replayable]) {
+      view-timeline-name: --cult-shape-view;
+    }
+
+    [data-slot=shape-illustration][data-animate]:not([data-replayable]) [data-cult-shape] > * {
+      animation-timeline: --cult-shape-view;
+      animation-range: entry 4% entry 88%;
+    }
+  }
+}

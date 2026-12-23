@@ -1,0 +1,14 @@
+/target/
+/dist/
+/.claude/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.pyc
+
+# Local design comparisons and session notes
+/DEVIATIONS.md

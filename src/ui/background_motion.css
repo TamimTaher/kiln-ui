@@ -1,0 +1,40 @@
+@layer components {
+  [data-slot="traveling-gradient-layer"] {
+    inset: 0 -45%;
+    transform: translateX(-18%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="traveling-gradient-layer"] {
+      animation: kiln-traveling-gradient var(--travel-duration, 15s) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    [data-running] > [data-slot="traveling-gradient-layer"] {
+      animation-play-state: running;
+    }
+  }
+
+  [data-slot="hexagon-trail-cell"] {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: color-mix(in oklab, currentColor 10%, transparent);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-slot="hexagon-trail-cell"] {
+      transition: background-color 1s ease-out;
+    }
+  }
+
+  @media (hover: hover) {
+    [data-slot="hexagon-trail-cell"]:hover {
+      background: var(--hexagon-highlight, var(--primary));
+      transition-duration: 0s;
+    }
+  }
+}
+
+@keyframes kiln-traveling-gradient {
+  0%, 100% { transform: translateX(-18%); }
+  50% { transform: translateX(18%); }
+}

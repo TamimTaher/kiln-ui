@@ -1,0 +1,50 @@
+@property --accordion-edge-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  [data-accordion-motion] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  [data-accordion-motion][data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-accordion-motion] {
+      --accordion-edge-fade: 14px;
+      --accordion-duration: var(--accordion-exit, var(--accordion-enter, 350ms));
+      filter: blur(2px);
+      mask-image: linear-gradient(
+        to bottom,
+        black max(0px, calc(100% - var(--accordion-edge-fade))),
+        transparent 100%
+      );
+      transition: grid-template-rows var(--accordion-duration), opacity var(--accordion-duration),
+        filter var(--accordion-duration), --accordion-edge-fade var(--accordion-duration);
+      transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    [data-accordion-motion][data-open] {
+      --accordion-edge-fade: 0px;
+      --accordion-duration: var(--accordion-enter, 350ms);
+      filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      [data-accordion-motion][data-open][data-animate-initial] {
+        --accordion-edge-fade: 14px;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        filter: blur(2px);
+      }
+    }
+  }
+}

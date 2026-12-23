@@ -1,0 +1,42 @@
+name: Check Kiln UI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [tests, installations, showcase]
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up WebAssembly
+        run: rustup target add wasm32-unknown-unknown
+      - name: Run unit and documentation tests
+        if: matrix.check == 'tests'
+        run: cargo test --locked
+      - name: Compile documented installations
+        if: matrix.check == 'installations'
+        run: python3 scripts/check_installs.py
+      - name: Build production showcase
+        if: matrix.check == 'showcase'
+        run: |
+          cargo install trunk --locked --version 0.22.2
+          trunk build --locked --release
+      - name: Verify compressed WebAssembly
+        if: matrix.check == 'showcase'
+        run: |
+          node - dist/*.wasm <<'JS'
+          const bytes = require('node:fs').readFileSync(process.argv[2])
+          const wasm = require('node:zlib').gunzipSync(bytes)
+          if (!WebAssembly.validate(wasm)) throw new Error('Invalid showcase module')
+          console.log(bytes.length, 'download bytes,', wasm.length, 'uncompressed bytes')
+          JS

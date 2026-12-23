@@ -1,0 +1,164 @@
+/* Scan only our own sources, never target/ or dist/. */
+@import "tailwindcss" source(none);
+/* The tokens live in their own file so the docs can show it as is. */
+@import "./tokens.css";
+/* The scroll-fade utilities, shown as is on their docs page. */
+@import "./src/ui/scroll_fade.css";
+/* The typeset rules Prose applies. */
+@import "./src/ui/prose.css";
+/* Bigger hit areas: hitbox-*. */
+@import "./src/ui/hitbox.css";
+/* Text shimmer: shimmer-*. */
+@import "./src/ui/shimmer.css";
+@import "./src/ui/select.css";
+@import "./src/ui/toggle_group_motion.css";
+@import "./src/ui/overlay_motion.css";
+@import "./src/ui/accordion_motion.css";
+@import "./src/ui/background_motion.css";
+@import "./src/ui/cult_illustrations.css";
+@import "./src/ui/cult_effects.css";
+@import "./src/ui/cult_motion.css";
+@import "./src/ui/cult_media.css";
+@import "./src/ui/cult_surfaces.css";
+@import "./src/ui/gooey_toolbar.css";
+@import "./src/ui/voice_indicators.css";
+@source "./src";
+@source "./index.html";
+
+/* The docs site's typeface, served from fonts/. Hanken Grotesk, SIL Open
+   Font License 1.1. One variable file covers every weight, Latin only;
+   other scripts, such as Arabic, fall back to Arial, sized to match. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hanken Grotesk Fallback";
+  src: local("Arial");
+  ascent-override: 99.07%;
+  descent-override: 30.02%;
+  line-gap-override: 0%;
+  size-adjust: 100.94%;
+}
+
+@theme {
+  --font-sans: "Hanken Grotesk", "Hanken Grotesk Fallback", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes kiln-toast-progress {
+  to { scale: 0 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="collapsible-content"][data-animated] {
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--kiln-collapsible-fade)), transparent);
+  }
+
+  [data-slot="collapsible-content"][data-animated][data-open] {
+    animation: kiln-collapsible-open var(--collapsible-duration) ease-out;
+    @starting-style {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      filter: blur(2px);
+    }
+  }
+
+  [data-slot="collapsible-content"][data-animated][data-closed] {
+    animation: kiln-collapsible-close var(--collapsible-duration) ease-out;
+  }
+}
+
+@property --kiln-collapsible-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes kiln-collapsible-open {
+  0%, 65% { --kiln-collapsible-fade: 16px; }
+  to { --kiln-collapsible-fade: 0px; }
+}
+
+@keyframes kiln-collapsible-close {
+  from { --kiln-collapsible-fade: 0px; }
+  35%, to { --kiln-collapsible-fade: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="sidebar"][data-animated] [data-slot="sidebar-menu-button"] > span:last-child,
+  [data-slot="sidebar"][data-animated] [data-sidebar-label] {
+    transition: opacity 140ms ease-out 140ms, filter 140ms ease-out 140ms;
+  }
+
+  [data-slot="sidebar"][data-animated][data-collapsible="icon"] [data-slot="sidebar-menu-button"] > span:last-child,
+  [data-slot="sidebar"][data-animated][data-collapsible="icon"] [data-sidebar-label] {
+    opacity: 0;
+    filter: blur(2px);
+    transition-delay: 0s;
+  }
+
+  [data-slot="collapsible-content"][data-open] [data-slot="sidebar-menu-sub"][data-stagger] > [data-slot="sidebar-menu-sub-item"] {
+    --sidebar-row-offset: 8px;
+    animation: kiln-sidebar-row 300ms cubic-bezier(.215,.61,.355,1) backwards;
+    animation-delay: min(264ms, calc((sibling-index() - 1) * 33ms));
+  }
+
+  [data-slot="collapsible-content"][data-open] [data-slot="sidebar-menu-sub"][data-stagger] > [data-slot="sidebar-menu-sub-item"]:dir(rtl) {
+    --sidebar-row-offset: -8px;
+  }
+}
+
+@keyframes kiln-sidebar-row {
+  from { opacity: 0; translate: var(--sidebar-row-offset) 0; filter: blur(4px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="tabs-content"][data-animated] {
+    --tab-x: 12px;
+    --tab-y: 0px;
+    @starting-style {
+      translate: var(--tab-x) var(--tab-y);
+    }
+  }
+
+  [data-slot="tabs-content"][data-animated]:is([data-backward], :dir(rtl)) { --tab-x: -12px; }
+  [data-slot="tabs-content"][data-animated][data-backward]:dir(rtl) { --tab-x: 12px; }
+  [data-slot="tabs-content"][data-animated][data-orientation="vertical"] { --tab-x: 0px; --tab-y: 12px; }
+  [data-slot="tabs-content"][data-animated][data-orientation="vertical"][data-backward] { --tab-y: -12px; }
+  [data-slot="tabs-content"][data-animated][data-exiting] {
+    translate: calc(-1 * var(--tab-x)) calc(-1 * var(--tab-y));
+  }
+
+  [data-slot="tabs-track"][data-ready] {
+    transition: translate 450ms cubic-bezier(.25,.8,.25,1);
+  }
+}
+
+[data-slot="tabs-track"] { translate: calc(-1 * var(--tabs-offset, 0%)) 0; }
+[data-slot="tabs-track"][data-orientation="horizontal"]:dir(rtl) { translate: var(--tabs-offset, 0%) 0; }
+[data-slot="tabs-track"][data-orientation="vertical"] { translate: 0 calc(-1 * var(--tabs-offset, 0px)); }
+
+/* The reference docs zero every paragraph's margins inside a demo, which
+   beats a demo's own `mt-*`. Unlayered, so it does here too. A block is a
+   whole page section and spaces its own paragraphs, so it is left alone. */
+[data-demo-stage] p:not([data-block] p) {
+  margin: 0;
+}
+
+/* Thin scrollbars in the theme's colors, on the page and every scroll area.
+   In the base layer, so a component's own utility (a hidden bar) wins. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+  }
+}

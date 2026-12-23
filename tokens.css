@@ -1,0 +1,186 @@
+/* Kiln UI design tokens. Components only ever reference these names. */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  /* Corner radius of buttons and fields. Override it on any element to
+     reshape everything inside, for example `[--radius:9999rem]` for pills. */
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --accent: oklch(0.62 0.18 45);
+  /* The tile behind a sidebar's workspace logo. */
+  --sidebar-primary: oklch(0.205 0 0);
+  /* Chart series, a blue scale. */
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+  /* Status colors for alerts, badges and toasts. */
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-700);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-700);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-700);
+  --destructive-foreground: var(--color-red-700);
+  /* Code colors (GitHub light). A theme is a class that sets these. */
+  --th-keyword: #cf222e;
+  --th-string: #0a3069;
+  --th-function: #8250df;
+  --th-type: #953800;
+  --th-number: #0550ae;
+  --th-tag: #116329;
+  --th-attr: #0550ae;
+  --th-comment: #6e7781;
+  /* Terminal colors for ANSI output. */
+  --th-ansi-black: #24292f;
+  --th-ansi-red: #cf222e;
+  --th-ansi-green: #116329;
+  --th-ansi-yellow: #4d2d00;
+  --th-ansi-blue: #0969da;
+  --th-ansi-magenta: #8250df;
+  --th-ansi-cyan: #1b7c83;
+  --th-ansi-white: #6e7781;
+  --th-ansi-bright-black: #57606a;
+  --th-ansi-bright-red: #a40e26;
+  --th-ansi-bright-green: #1a7f37;
+  --th-ansi-bright-yellow: #633c01;
+  --th-ansi-bright-blue: #218bff;
+  --th-ansi-bright-magenta: #a475f9;
+  --th-ansi-bright-cyan: #3192aa;
+  --th-ansi-bright-white: #8c959f;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --accent: oklch(0.72 0.17 50);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --info-foreground: var(--color-blue-400);
+  --success-foreground: var(--color-emerald-400);
+  --warning-foreground: var(--color-amber-400);
+  --destructive-foreground: oklch(0.58 0.22 27);
+  /* Code colors (GitHub dark). */
+  --th-keyword: #ff7b72;
+  --th-string: #a5d6ff;
+  --th-function: #d2a8ff;
+  --th-type: #ffa657;
+  --th-number: #79c0ff;
+  --th-tag: #7ee787;
+  --th-attr: #79c0ff;
+  --th-comment: #8b949e;
+  /* Terminal colors for ANSI output (dark). */
+  --th-ansi-black: #484f58;
+  --th-ansi-red: #ff7b72;
+  --th-ansi-green: #3fb950;
+  --th-ansi-yellow: #d29922;
+  --th-ansi-blue: #58a6ff;
+  --th-ansi-magenta: #bc8cff;
+  --th-ansi-cyan: #39c5cf;
+  --th-ansi-white: #b1bac4;
+  --th-ansi-bright-black: #6e7681;
+  --th-ansi-bright-red: #ffa198;
+  --th-ansi-bright-green: #56d364;
+  --th-ansi-bright-yellow: #e3b341;
+  --th-ansi-bright-blue: #79c0ff;
+  --th-ansi-bright-magenta: #d2a8ff;
+  --th-ansi-bright-cyan: #56d4dd;
+  --th-ansi-bright-white: #fff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-accent: var(--accent);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
+  /* Corner radius shared by buttons and fields: `rounded-control`. */
+  --radius-control: var(--radius);
+}
+
+/* The blinking caret drawn in an empty Input OTP slot: `animate-caret-blink`. */
+@theme {
+  --animate-caret-blink: caret-blink 1.2s ease-out infinite;
+  @keyframes caret-blink {
+    0%, 70%, 100% { opacity: 1; }
+    20%, 50% { opacity: 0; }
+  }
+}
+
+/* A closed dialog or popover, or an element with `hidden`, stays hidden even
+   when a class gives it a display, such as `flex` on a hover card or `grid`
+   on a collapsible's section. */
+@layer base {
+  dialog:not([open]):not([popover]),
+  [popover]:not(:popover-open),
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+  /* A bare `border` class draws in the border color, not the text color. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  /* A card's insets and gaps. A class on the card, such as
+     `[--card-spacing:--spacing(6)]`, replaces it. */
+  [data-slot="card"] {
+    --card-spacing: calc(var(--spacing) * 4);
+    --card-title-size: var(--text-base);
+  }
+  [data-slot="card"][data-size="sm"] {
+    --card-spacing: calc(var(--spacing) * 3);
+    --card-title-size: var(--text-sm);
+  }
+  [data-slot="card-title"] {
+    font-size: var(--card-title-size, var(--text-base));
+  }
+}

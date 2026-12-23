@@ -1,0 +1,139 @@
+/* A bigger click and tap area than a control's box, on any side, with no
+   change to layout: an invisible ::before reaches past the edges. Each
+   hitbox-* sets how far, in spacing steps or any length. hitbox-debug
+   shows the area while you tune it. */
+@utility hitbox {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-* {
+  position: relative;
+  --hitbox-t: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-r: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-b: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-l: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-t: calc(--value([length]) * -1);
+  --hitbox-r: calc(--value([length]) * -1);
+  --hitbox-b: calc(--value([length]) * -1);
+  --hitbox-l: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-x-* {
+  position: relative;
+  --hitbox-r: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-l: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-r: calc(--value([length]) * -1);
+  --hitbox-l: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-y-* {
+  position: relative;
+  --hitbox-t: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-b: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-t: calc(--value([length]) * -1);
+  --hitbox-b: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-t-* {
+  position: relative;
+  --hitbox-t: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-t: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-r-* {
+  position: relative;
+  --hitbox-r: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-r: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-b-* {
+  position: relative;
+  --hitbox-b: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-b: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-l-* {
+  position: relative;
+  --hitbox-l: calc(var(--spacing) * --value(integer) * -1);
+  --hitbox-l: calc(--value([length]) * -1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--hitbox-t, 0px);
+    right: var(--hitbox-r, 0px);
+    bottom: var(--hitbox-b, 0px);
+    left: var(--hitbox-l, 0px);
+    pointer-events: inherit;
+  }
+}
+
+@utility hitbox-debug {
+  &::before {
+    border-radius: inherit;
+    outline: 1px dashed var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  }
+}

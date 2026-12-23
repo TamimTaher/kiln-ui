@@ -1,0 +1,282 @@
+/* Opt-in motion for the browser's native top-layer surfaces. */
+@layer components {
+  [data-slot="menu-radio-check"]:not([data-menu-check-animation]) { display: none; }
+  [data-menu-radio-positioned] [data-slot="menu-radio-check"][data-menu-check-animation="pop"] { visibility: hidden; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-overlay-follow]:popover-open { translate: var(--overlay-follow, 0 0); }
+
+    [data-menu-check-animation="draw"] {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 250ms ease-out, opacity 80ms linear 170ms;
+    }
+
+    [data-menu-check-animation="draw"][data-checked] {
+      stroke-dashoffset: 0;
+      transition-delay: 0s;
+    }
+
+    [data-menu-check-animation="pop"] {
+      scale: 0.5;
+      filter: blur(2px);
+      transition: scale 150ms ease, filter 150ms ease, opacity 150ms ease;
+    }
+
+    [data-menu-check-animation="pop"][data-checked] {
+      scale: 1;
+      filter: none;
+      transition: scale 240ms cubic-bezier(.23, 1.4, .32, 1), filter 160ms ease-out, opacity 160ms ease-out;
+    }
+
+    [data-overlay-motion]:where([popover], dialog) {
+      --overlay-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+      --overlay-enter: 220ms;
+      --overlay-exit: var(--overlay-enter);
+      --overlay-offset: 0 0;
+      --overlay-scale: 0.9;
+      --overlay-tilt: none;
+      --overlay-blur: 0px;
+      opacity: 0;
+      scale: var(--overlay-scale);
+      translate: var(--overlay-offset);
+      transform: var(--overlay-tilt);
+      filter: blur(var(--overlay-blur));
+      pointer-events: none;
+      transform-origin: var(--overlay-origin, top center);
+      transition: opacity var(--overlay-exit) var(--overlay-ease), scale var(--overlay-exit) var(--overlay-ease),
+        translate var(--overlay-exit) var(--overlay-ease), transform var(--overlay-exit) var(--overlay-ease),
+        filter var(--overlay-exit) var(--overlay-ease), box-shadow var(--overlay-exit) var(--overlay-ease),
+        display var(--overlay-exit) allow-discrete, overlay var(--overlay-exit) allow-discrete;
+    }
+
+    [data-overlay-motion]:is(:popover-open, dialog[open]) {
+      opacity: 1;
+      scale: 1;
+      translate: var(--overlay-follow, 0 0);
+      transform: none;
+      filter: none;
+      pointer-events: auto;
+      transition-duration: var(--overlay-enter);
+    }
+
+    [data-overlay-motion][data-side="top"] { --overlay-origin: bottom center; }
+    [data-overlay-motion][data-side="left"] { --overlay-origin: right center; }
+    [data-overlay-motion][data-side="right"] { --overlay-origin: left center; }
+    [data-overlay-motion="pointer"] { --overlay-origin: top left; }
+
+    [data-overlay-motion="spring"], [data-overlay-motion^="tooltip"] {
+      --overlay-ease: cubic-bezier(0.21, 1.42, 0.46, 1);
+      --overlay-enter: 380ms;
+      --overlay-scale: 0.8;
+    }
+
+    [data-overlay-motion^="tooltip"] { --overlay-scale: 0.7; }
+    [data-overlay-motion="tooltip"][data-overlay-warm]:popover-open { transition: none; }
+    body:has([data-overlay-motion="tooltip"][data-overlay-warm]:popover-open)
+      [data-overlay-motion="tooltip"]:not(:popover-open) { transition: none; }
+
+    [data-tooltip-handoff]:popover-open {
+      isolation: isolate;
+      background: transparent;
+      transition: none;
+    }
+
+    [data-tooltip-handoff="running"]:popover-open::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background-color: var(--foreground);
+      content: "";
+      transform-origin: top left;
+      animation: kiln-tooltip-surface 280ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    [data-tooltip-handoff="running"]:popover-open [data-slot="tooltip-label"] {
+      clip-path: inset(-0.25rem -0.5rem round 0.25rem);
+      animation: kiln-tooltip-label 280ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    [data-tooltip-handoff="running"][data-tooltip-arrow-motion]:popover-open [data-slot="tooltip-arrow"] {
+      animation: kiln-tooltip-arrow 280ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    [data-tooltip-handoff-away]:not(:popover-open) {
+      transition: none;
+    }
+
+    [data-overlay-motion^="dialog"],
+    [data-overlay-motion^="sheet-"],
+    [data-overlay-motion="drawer"] {
+      --overlay-origin: center;
+      --overlay-enter: 400ms;
+      --overlay-exit: 200ms;
+    }
+
+    [data-overlay-motion^="dialog"] {
+      --overlay-scale: 0.8;
+      --overlay-tilt: perspective(500px) rotateX(-20deg);
+      --overlay-blur: 4px;
+    }
+
+    [data-overlay-motion="dialog-bottom"] { --overlay-tilt: perspective(500px) rotateX(20deg); }
+    [data-overlay-motion="dialog-left"] { --overlay-tilt: perspective(500px) rotateY(20deg); }
+    [data-overlay-motion="dialog-right"] { --overlay-tilt: perspective(500px) rotateY(-20deg); }
+
+    [data-overlay-motion^="sheet-"] { --overlay-scale: 1; }
+    [data-overlay-motion="sheet-top"] { --overlay-offset: 0 -100%; }
+    [data-overlay-motion="sheet-right"] { --overlay-offset: 100% 0; }
+    [data-overlay-motion="sheet-bottom"] { --overlay-offset: 0 100%; }
+    [data-overlay-motion="sheet-left"] { --overlay-offset: -100% 0; }
+
+    [data-overlay-motion="drawer"] {
+      --overlay-ease: cubic-bezier(0.4, 0, 1, 1);
+      --overlay-scale: 1;
+      --overlay-exit: 160ms;
+      opacity: 1;
+      box-shadow: none;
+    }
+
+    [data-overlay-motion="drawer"]:is([open], :popover-open) {
+      --overlay-ease: cubic-bezier(0.34, 1.2, 0.64, 1);
+      box-shadow: 0 0 30px rgb(0 0 0 / 20%);
+      transition: translate 400ms var(--overlay-ease), transform 220ms var(--overlay-ease),
+        height 220ms var(--overlay-ease), box-shadow 400ms var(--overlay-ease),
+        display 400ms allow-discrete, overlay 400ms allow-discrete;
+    }
+
+    [data-overlay-motion="drawer"][data-swiping] { transition: none; }
+    [data-overlay-motion="drawer"][data-swipe-direction="down"] { --overlay-offset: 0 100%; }
+    [data-overlay-motion="drawer"][data-swipe-direction="up"] { --overlay-offset: 0 -100%; }
+    [data-overlay-motion="drawer"][data-swipe-direction="right"] { --overlay-offset: 100% 0; }
+    [data-overlay-motion="drawer"][data-swipe-direction="left"] { --overlay-offset: -100% 0; }
+
+    [data-overlay-motion]:popover-open [data-overlay-row] {
+      --overlay-row-delay: calc(min(sibling-index() - 1, 10) * 25ms);
+      animation: kiln-overlay-row-in 220ms var(--overlay-ease) var(--overlay-row-delay, 0ms) backwards;
+    }
+
+    [data-overlay-motion]:popover-open:dir(rtl) { --overlay-row-x: -8px; }
+
+    [data-overlay-motion][data-overlay-handoff]:popover-open {
+      transform-origin: left top;
+      transition: none;
+    }
+
+    [data-overlay-handoff="running"]:popover-open {
+      animation: kiln-overlay-handoff 280ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+    }
+
+    [data-overlay-handed-off]:popover-open [data-overlay-row] { animation: none; }
+    [data-overlay-handoff-away]:not(:popover-open) { transition: none; }
+
+    [data-overlay-motion][role="menu"] { isolation: isolate; }
+
+    [data-overlay-highlight] {
+      position: absolute;
+      z-index: -1;
+      inset-inline: 0.25rem;
+      top: 0;
+      height: var(--overlay-highlight-height, 0px);
+      translate: 0 var(--overlay-highlight-top, 0px);
+      border-radius: var(--radius-md);
+      opacity: var(--overlay-highlight-opacity, 0);
+      background-color: var(--overlay-highlight-color, var(--color-muted));
+      pointer-events: none;
+      transition: translate 180ms var(--overlay-ease), height 180ms var(--overlay-ease),
+        opacity 120ms ease-out, background-color 120ms ease-out;
+    }
+
+    @starting-style {
+      [data-overlay-motion]:is(:popover-open, dialog[open]) {
+        opacity: 0;
+        scale: var(--overlay-scale);
+        translate: var(--overlay-offset);
+        transform: var(--overlay-tilt);
+        filter: blur(var(--overlay-blur));
+      }
+
+      [data-overlay-motion="drawer"]:is(:popover-open, dialog[open]) {
+        opacity: 1;
+        box-shadow: none;
+      }
+
+    }
+
+    @supports selector(::picker(select)) {
+      [data-overlay-motion="select"]::picker(select) {
+        opacity: 0;
+        scale: 0.9;
+        transform-origin: top center;
+        transition: opacity 220ms ease-out, scale 220ms ease-out, display 220ms allow-discrete, overlay 220ms allow-discrete;
+      }
+
+      [data-overlay-motion="select"]:open::picker(select) { opacity: 1; scale: 1; }
+
+      [data-overlay-motion="select"]:open option:not([hidden]) {
+        animation: kiln-overlay-row-in 220ms ease-out calc(min(sibling-index() - 1, 10) * 25ms) backwards;
+      }
+
+      @starting-style {
+        [data-overlay-motion="select"]:open::picker(select) { opacity: 0; scale: 0.9; }
+      }
+    }
+
+    [data-overlay-value-enter] { animation: kiln-overlay-value-in 260ms ease-out; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-overlay-motion][role="menu"] [data-overlay-row]:focus {
+    background-color: transparent;
+  }
+
+  dialog[data-overlay-motion]::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+    pointer-events: none;
+    transition: background-color 400ms var(--overlay-ease), backdrop-filter 400ms var(--overlay-ease),
+      display 400ms allow-discrete, overlay 400ms allow-discrete;
+  }
+
+  dialog[data-overlay-motion][open]::backdrop {
+    background-color: rgb(0 0 0 / 50%);
+    backdrop-filter: blur(2px);
+    pointer-events: auto;
+  }
+
+  dialog[data-overlay-motion="drawer"][open]::backdrop { background-color: rgb(0 0 0 / 10%); }
+
+  @starting-style {
+    dialog[data-overlay-motion][open]::backdrop {
+      background-color: transparent;
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@keyframes kiln-overlay-row-in {
+  from { opacity: 0; translate: var(--overlay-row-x, 8px) 0; filter: blur(4px); }
+}
+
+@keyframes kiln-overlay-handoff {
+  from { translate: var(--overlay-handoff-offset); scale: var(--overlay-handoff-scale); }
+  to { translate: 0 0; scale: 1; }
+}
+
+@keyframes kiln-overlay-value-in {
+  from { opacity: 0; translate: 0 6px; filter: blur(3px); }
+}
+
+@keyframes kiln-tooltip-surface {
+  from { transform: var(--tooltip-surface-from); }
+}
+
+@keyframes kiln-tooltip-label {
+  from { opacity: 0; transform: var(--tooltip-label-from); filter: blur(6px); }
+}
+
+@keyframes kiln-tooltip-arrow {
+  from { transform: var(--tooltip-arrow-from); }
+}

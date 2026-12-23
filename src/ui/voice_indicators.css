@@ -1,0 +1,109 @@
+[data-slot="voice-glow"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.voice-glow__effect {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--voice-opacity);
+}
+
+.voice-glow__sweep {
+  position: absolute;
+  inset: 0;
+}
+
+.voice-glow__light {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--voice-glow-height, min(100%, 112px));
+  transform-origin: center bottom;
+  transform: scale(var(--voice-spread), var(--voice-rise));
+  background:
+    radial-gradient(ellipse at 50% 106%, var(--voice-glow-warm, #ffb779) 0, transparent 52%),
+    radial-gradient(ellipse at 28% 106%, var(--voice-glow-cool, #7f83f7) 7%, transparent 67%),
+    radial-gradient(ellipse at 68% 106%, var(--voice-glow-accent, #e36ca6) 7%, transparent 65%);
+}
+
+.voice-glow__content {
+  position: relative;
+}
+
+[data-slot="voice-glow"][data-placement="pill"] .voice-glow__light {
+  inset-inline: 7%;
+  height: 100%;
+}
+
+[data-slot="voice-glow"][data-placement="mobile"] .voice-glow__light {
+  height: var(--voice-glow-height, min(85%, 174px));
+}
+
+.voice-ring__body {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  translate: var(--voice-pan) 0;
+}
+
+.voice-ring__rotor {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.voice-ring__halo {
+  opacity: 0.55;
+  filter: blur(9px);
+}
+
+.voice-ring__inner, .voice-ring__outer {
+  opacity: 0.7;
+}
+
+[data-slot="voice-ring"][data-variant="mono"] .voice-ring__rotor {
+  stroke: var(--voice-ring-mono, var(--foreground));
+}
+
+[data-slot="voice-ring"][data-variant="mono"] .voice-ring__halo {
+  opacity: 0.12;
+}
+
+[data-slot="voice-ring"][data-variant="mono"] .voice-ring__inner,
+[data-slot="voice-ring"][data-variant="mono"] .voice-ring__main {
+  stroke-width: 2.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voice-glow__effect {
+    transition: opacity 160ms ease-out;
+  }
+
+  .voice-glow__light, .voice-ring__body {
+    transition: transform 180ms ease-out, translate 180ms ease-out;
+  }
+
+  [data-slot="voice-glow"][data-state="processing"] .voice-glow__sweep {
+    animation: voice-glow-sweep 2.4s ease-in-out infinite alternate;
+  }
+
+  [data-slot="voice-ring"][data-state="processing"] .voice-ring__rotor {
+    animation: voice-ring-spin 5s linear infinite;
+  }
+
+  [data-slot="voice-glow"][data-paused] .voice-glow__sweep,
+  [data-slot="voice-ring"][data-paused] .voice-ring__rotor {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes voice-glow-sweep {
+  from { transform: translateX(-24%); }
+  to { transform: translateX(24%); }
+}
+
+@keyframes voice-ring-spin {
+  to { rotate: 360deg; }
+}

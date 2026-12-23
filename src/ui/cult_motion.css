@@ -1,0 +1,75 @@
+[data-slot="showcase-carousel"] .cult-slide-sample {
+  background:
+    repeating-linear-gradient(34deg, transparent 0 9px, oklch(100% 0 0 / .075) 10px 11px),
+    linear-gradient(145deg, color-mix(in oklab, var(--sample-color), #000 18%), var(--sample-color));
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / .13), 0 .6rem 1.4rem oklch(0% 0 0 / .24);
+}
+
+.cult-slide-curved {
+  transform: perspective(38rem) rotateY(-12deg) rotateX(4deg);
+}
+
+.cult-island-shapes {
+  inline-size: min(100%, 13rem);
+  min-block-size: 2.75rem;
+}
+
+.cult-island-shapes[data-layout="Large"] {
+  inline-size: min(100%, 20rem);
+  min-block-size: 7rem;
+}
+
+.cult-island-shapes[data-layout="Tall"] {
+  inline-size: min(100%, 16rem);
+  min-block-size: 10rem;
+}
+
+.cult-island-shapes[data-layout="Long"] {
+  inline-size: min(100%, 27rem);
+}
+
+.cult-island-shapes[data-layout="Medium"] {
+  inline-size: min(100%, 18rem);
+  min-block-size: 7rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cult-island-shapes {
+    transition: inline-size 180ms ease, min-block-size 180ms ease;
+  }
+
+  [data-slot="directional-tabs"][data-enter="forward"] .cult-directional-panel:not([hidden]) {
+    --kiln-slide-from: 1rem;
+    animation: kiln-content-entrance 220ms ease-out both;
+  }
+
+  [data-slot="directional-tabs"][data-enter="back"] .cult-directional-panel:not([hidden]) {
+    --kiln-slide-from: -1rem;
+    animation: kiln-content-entrance 220ms ease-out both;
+  }
+
+  :dir(rtl)[data-slot="directional-tabs"][data-enter="forward"] .cult-directional-panel:not([hidden]) {
+    --kiln-slide-from: -1rem;
+  }
+
+  :dir(rtl)[data-slot="directional-tabs"][data-enter="back"] .cult-directional-panel:not([hidden]) {
+    --kiln-slide-from: 1rem;
+  }
+
+  .cult-overlay[open] {
+    animation: kiln-content-entrance 220ms ease-out both;
+  }
+
+  .cult-note-panel:popover-open {
+    animation: kiln-content-entrance var(--kiln-note-duration, 220ms) ease-out both;
+  }
+
+  .cult-slide-sample {
+    animation: kiln-content-entrance 180ms ease-out both;
+  }
+}
+
+@keyframes kiln-content-entrance {
+  from { opacity: 0; translate: var(--kiln-slide-from, 0) .25rem; }
+  to { opacity: 1; translate: 0; }
+}

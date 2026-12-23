@@ -1,0 +1,130 @@
+[data-slot="select"]:has(> option[data-placeholder]:checked) {
+  color: var(--color-muted-foreground);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  [data-styled-picker] > select,
+  [data-styled-picker] > select::picker(select) {
+    appearance: base-select;
+  }
+
+  [data-styled-picker] > select {
+    align-items: center;
+    --picker-gap: 0.25rem;
+    --option-height: 1.75rem;
+  }
+
+  [data-styled-picker] > select::picker-icon {
+    content: none;
+  }
+
+  [data-styled-picker] > select::picker(select) {
+    position-area: block-end span-inline-end;
+    position-try-order: normal;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    box-sizing: border-box;
+    min-inline-size: min(anchor-size(inline), calc(100dvi - 1rem));
+    max-inline-size: calc(100dvi - 1rem);
+    max-block-size: min(16rem, calc(100dvb - 1rem));
+    margin: var(--picker-gap) 0;
+    padding: var(--picker-gap);
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+  }
+
+  [data-styled-picker] option {
+    box-sizing: border-box;
+    min-block-size: var(--option-height);
+    padding-inline: 0.375rem;
+    border-radius: var(--radius-md);
+    color: var(--color-foreground);
+  }
+
+  [data-styled-picker] option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-select-fade]::picker(select) {
+      opacity: 0;
+      transition: opacity 180ms ease-out, display 180ms, overlay 180ms;
+      transition-behavior: allow-discrete;
+    }
+
+    [data-select-fade]:open::picker(select) { opacity: 1; }
+
+    [data-select-check="draw"] option:checked::checkmark {
+      clip-path: inset(0);
+      transition: clip-path 200ms ease-out;
+    }
+
+    [data-select-check="pop"] option:checked::checkmark {
+      opacity: 1;
+      scale: 1;
+      transition: opacity 160ms ease-out, scale 220ms cubic-bezier(.2, 1.4, .5, 1);
+    }
+
+    @starting-style {
+      [data-select-fade]:open::picker(select) { opacity: 0; }
+      [data-select-check="draw"] option:checked::checkmark { clip-path: inset(0 100% 0 0); }
+      [data-select-check="draw"] option:dir(rtl):checked::checkmark { clip-path: inset(0 0 0 100%); }
+      [data-select-check="pop"] option:checked::checkmark { opacity: 0; scale: .5; }
+    }
+  }
+
+  [data-styled-picker] option:is(:hover, :focus-visible, :checked) {
+    background: var(--color-muted);
+  }
+
+  [data-styled-picker] option:disabled {
+    color: var(--color-muted-foreground);
+  }
+
+  [data-styled-picker] optgroup {
+    padding-block-start: var(--picker-gap);
+    color: var(--color-muted-foreground);
+  }
+
+  [data-styled-picker] select > hr {
+    margin-block: var(--picker-gap);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @supports (inset-block-start: anchor(start)) and (block-size: anchor-size(block)) {
+    [data-styled-picker] > select[data-align-selection] {
+      anchor-name: var(--select-anchor);
+    }
+
+    [data-styled-picker] > select[data-align-selection]::picker(select) {
+      --picker-height: min(16rem, calc(100dvb - 1rem), calc(var(--option-count) * var(--option-height) + 2 * var(--picker-gap) + 2px));
+      --row-offset: calc(var(--picker-gap) + 1px + var(--selected-row) * var(--option-height));
+      position-area: none;
+      position-anchor: var(--select-anchor);
+      position-try-fallbacks: none;
+      inset: auto;
+      inset-inline-start: anchor(start);
+      inset-block-start: clamp(
+        0.5rem,
+        calc(anchor(start) + (anchor-size(block) - var(--option-height)) / 2 - var(--row-offset)),
+        max(0.5rem, calc(100dvb - var(--picker-height) - 0.5rem))
+      );
+      margin: 0;
+    }
+
+    [data-styled-picker] > select[data-align-selection] > option {
+      block-size: var(--option-height);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  [data-slot="select"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

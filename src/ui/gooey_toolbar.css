@@ -1,0 +1,49 @@
+[data-slot="gooey-toolbar"] [data-gooey-disc] {
+  position: absolute;
+  left: 50%;
+  top: 77%;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  translate: calc(-50% + var(--gooey-x, 0%)) calc(-50% + var(--gooey-y, 0%));
+  background: var(--gooey-fill, var(--primary));
+  color: var(--gooey-ink, var(--primary-foreground));
+}
+
+[data-slot="gooey-toolbar"] button[data-gooey-disc] {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+}
+
+[data-slot="gooey-toolbar"] button[data-gooey-disc]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+[data-slot="gooey-toolbar"] button[data-gooey-disc] svg {
+  width: 45%;
+  height: 45%;
+}
+
+[data-slot="gooey-toolbar"] [inert] button[data-gooey-disc] { visibility: hidden; }
+[data-slot="gooey-toolbar"][data-open="true"] [data-gooey-disc="start"] { --gooey-x: -144%; --gooey-y: -95%; }
+[data-slot="gooey-toolbar"][data-open="true"] [data-gooey-disc="above"] { --gooey-y: -173%; }
+[data-slot="gooey-toolbar"][data-open="true"] [data-gooey-disc="end"] { --gooey-x: 144%; --gooey-y: -95%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="gooey-toolbar"] [data-gooey-disc] {
+    transition: translate 360ms cubic-bezier(.23, .82, .25, 1.08);
+  }
+}
+
+@media (forced-colors: active) {
+  [data-slot="gooey-shapes"] { display: none; }
+  [data-slot="gooey-toolbar"] button[data-gooey-disc] {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+}
