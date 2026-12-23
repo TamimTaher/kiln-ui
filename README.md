@@ -1,8 +1,10 @@
 # Kiln UI
 
-Copyable Rust components for client-rendered [Leptos](https://leptos.dev/) apps, styled with Tailwind CSS 4. The local showcase contains 429 component pages, interactive examples, page blocks and templates. Each component page includes the source, required helpers, Cargo commands and usage examples.
+**[Live demo](https://kiln-ui.softopera-7973.chatgpt.site/)** · [Examples](https://kiln-ui.softopera-7973.chatgpt.site/examples) · [Blocks](https://kiln-ui.softopera-7973.chatgpt.site/blocks) · [Templates](https://kiln-ui.softopera-7973.chatgpt.site/templates)
 
-## Try the showcase
+Copyable Rust components for client-rendered [Leptos](https://leptos.dev/) apps, styled with Tailwind CSS 4. The showcase contains 429 component pages, interactive examples, page blocks and templates. Each component page includes the source, required helpers, Cargo commands and usage examples.
+
+## Run the showcase locally
 
 Install Rust through [rustup](https://rustup.rs/) and the native build tools for your platform. From the repository root, run
 
