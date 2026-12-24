@@ -213,34 +213,12 @@ pub static BLOCK_GALLERIES: &[Gallery] = &[
     // </block-galleries>
 ];
 
-/// The Templates section: one gallery per template, holding that one
-/// template, so its code and its list of components are its own.
-pub static TEMPLATE_GALLERIES: &[Gallery] = &[
-    // <template-galleries>
-    crate::templates::solaris::GALLERY,
-    crate::templates::reframe::GALLERY,
-    crate::templates::spherule::GALLERY,
-    crate::templates::max::GALLERY,
-    crate::templates::zel::GALLERY,
-    crate::templates::arete::GALLERY,
-    crate::templates::lightbox::GALLERY,
-    crate::templates::chatly::GALLERY,
-    crate::templates::altshift::GALLERY,
-    crate::templates::prodexa::GALLERY,
-    crate::templates::studio_ix::GALLERY,
-    crate::templates::meeting_iq::GALLERY,
-    crate::templates::galileo::GALLERY,
-    crate::templates::culio::GALLERY,
-    // </template-galleries>
-];
-
 /// A section made of galleries: Examples, whose galleries hang off the
 /// component pages, or Blocks, whose galleries are categories of page sections.
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum Shelf {
     Examples,
     Blocks,
-    Templates,
 }
 
 impl Shelf {
@@ -248,7 +226,6 @@ impl Shelf {
         match self {
             Shelf::Examples => GALLERIES,
             Shelf::Blocks => BLOCK_GALLERIES,
-            Shelf::Templates => TEMPLATE_GALLERIES,
         }
     }
 
@@ -256,7 +233,6 @@ impl Shelf {
         match self {
             Shelf::Examples => Section::Examples,
             Shelf::Blocks => Section::Blocks,
-            Shelf::Templates => Section::Templates,
         }
     }
 
@@ -264,7 +240,6 @@ impl Shelf {
         match self {
             Shelf::Examples => "Examples",
             Shelf::Blocks => "Blocks",
-            Shelf::Templates => "Templates",
         }
     }
 
@@ -273,7 +248,6 @@ impl Shelf {
         match self {
             Shelf::Examples => "example",
             Shelf::Blocks => "block",
-            Shelf::Templates => "template",
         }
     }
 
@@ -281,7 +255,6 @@ impl Shelf {
         match self {
             Shelf::Examples => "examples",
             Shelf::Blocks => "blocks",
-            Shelf::Templates => "templates",
         }
     }
 
@@ -290,7 +263,6 @@ impl Shelf {
         match self {
             Shelf::Examples => ("Components put to use", "component demos and full-page compositions, with the code to copy."),
             Shelf::Blocks => ("Page sections to build with", "whole sections of a page, built from the components, with the code to copy."),
-            Shelf::Templates => ("Whole sites to start from", "complete landing pages and portfolios, each built from the components for one kind of product, with the code to copy."),
         }
     }
 
@@ -299,7 +271,6 @@ impl Shelf {
         match self {
             Shelf::Examples => "/examples",
             Shelf::Blocks => "/blocks",
-            Shelf::Templates => "/templates",
         }
     }
 
@@ -308,16 +279,11 @@ impl Shelf {
         match self {
             Shelf::Examples => "-examples",
             Shelf::Blocks => "-block",
-            Shelf::Templates => "-template",
         }
     }
 
     fn path(self, gallery: Gallery) -> String {
-        match (self, gallery.entries().next()) {
-            // A template's gallery holds just the template: link to it.
-            (Shelf::Templates, Some(first)) => self.item(first.0),
-            _ => format!("/{}{}", gallery.slug, self.suffix()),
-        }
+        format!("/{}{}", gallery.slug, self.suffix())
     }
 
     /// The page of one example or block.
@@ -341,7 +307,6 @@ impl Shelf {
             // A block is a whole page section. `zoom` lays it out 3.6 times as wide
             // as the card and draws it at the card's width; a block taller than
             // the stage is cut at the bottom, a shorter one sits in the middle.
-            // A template is a page of them, so a card shows its top.
             _ => view! {
                 <div class="flex h-56 overflow-hidden bg-background" style="align-items:safe center" data-demo-stage="" data-not-typeset="" inert>
                     <div class="@container w-full flex-none" style="zoom:0.2778">{view}</div>
@@ -425,7 +390,7 @@ impl Gallery {
 /// The gallery at `/<slug>`, when the slug is `<component>-examples` or
 /// `<category>-block`, and the section it belongs to.
 pub(super) fn gallery_at(slug: &str) -> Option<(Shelf, Gallery)> {
-    [Shelf::Examples, Shelf::Blocks, Shelf::Templates].into_iter().find_map(|shelf| {
+    [Shelf::Examples, Shelf::Blocks].into_iter().find_map(|shelf| {
         let name = slug.strip_suffix(shelf.suffix())?;
         shelf.galleries().iter().copied().find(|gallery| gallery.slug == name).map(|gallery| (shelf, gallery))
     })
@@ -466,11 +431,7 @@ pub(super) fn ShelfIndex(shelf: Shelf) -> impl IntoView {
             <p class=KICKER>{shelf.name()}</p>
             <h1 class="mt-3 text-4xl font-semibold tracking-tight">{headline}</h1>
             <p class="mt-3 max-w-xl text-lg text-muted-foreground">
-                {if shelf == Shelf::Templates {
-                    format!("{} {}: {pitch}", shelf.count(), shelf.nouns())
-                } else {
-                    format!("{} {} in {} galleries: {pitch}", shelf.count(), shelf.nouns(), shelf.galleries().len())
-                }}
+                {format!("{} {} in {} galleries: {pitch}", shelf.count(), shelf.nouns(), shelf.galleries().len())}
             </p>
             {(shelf == Shelf::Examples).then(|| view! {
                 <A href="/rtl-components" attr:class="mt-5 inline-block text-sm font-medium underline underline-offset-4">
@@ -488,10 +449,7 @@ pub(super) fn ShelfIndex(shelf: Shelf) -> impl IntoView {
                                 <span class="flex items-baseline justify-between gap-2 font-medium">
                                     {gallery.title}
                                     <span class=TAG>
-                                        {match (shelf, gallery.entries().next()) {
-                                            (Shelf::Templates, Some(first)) => first.2.to_string(),
-                                            _ => format!("{} {}", gallery.entries().count(), shelf.nouns()),
-                                        }}
+                                        {format!("{} {}", gallery.entries().count(), shelf.nouns())}
                                     </span>
                                 </span>
                                 // Three lines for every card, so the titles in a row line up.
@@ -591,14 +549,8 @@ pub(super) fn ItemPage(shelf: Shelf) -> impl IntoView {
         let parts = built_on(&example_source);
         let files = gallery_additions::component_files(&example_source);
         let count = parts.len();
-        let template = shelf == Shelf::Templates;
-        let place = shelf.galleries().iter().position(|other| other.slug == gallery.slug).unwrap_or(0);
         let near = move |step: isize| -> Option<Example> {
-            if template {
-                place.checked_add_signed(step).and_then(|other| shelf.galleries().get(other)).and_then(|other| other.entries().next())
-            } else {
-                at.checked_add_signed(step).and_then(|other| gallery.entries().nth(other))
-            }
+            at.checked_add_signed(step).and_then(|other| gallery.entries().nth(other))
         };
         let neighbor = move |label: &'static str, example: Option<Example>| {
             example.map(|(slug, title, _, _)| view! {
@@ -616,10 +568,8 @@ pub(super) fn ItemPage(shelf: Shelf) -> impl IntoView {
                     <p class=KICKER>
                         <A href=shelf.home() attr:class="hover:text-foreground">{shelf.name()}</A>
                         " / "
-                        {(!template).then(|| view! {
-                            <A href=shelf.path(gallery) attr:class="hover:text-foreground">{gallery.title}</A>
-                            " / "
-                        })}
+                        <A href=shelf.path(gallery) attr:class="hover:text-foreground">{gallery.title}</A>
+                        " / "
                         {variant}
                     </p>
                     <h1 class="mt-3 text-4xl font-semibold tracking-tight">{title}</h1>
@@ -652,6 +602,7 @@ pub(super) fn ItemPage(shelf: Shelf) -> impl IntoView {
                             <a class=UNDERLINED href="/cult-media/glass-mountains.webp" download="glass-mountains.webp">"Download the mountain photo"</a>
                         </p>
                     })}
+                    <p class="mt-4 max-w-2xl leading-7"><ThirdPartyNotice /></p>
                 </Section>
                 <Section id="related" title="Related">
                     <div class="flex flex-wrap gap-3">
@@ -659,16 +610,9 @@ pub(super) fn ItemPage(shelf: Shelf) -> impl IntoView {
                         {neighbor("Next", near(1))}
                     </div>
                     <p class="mt-6">
-                        {if template {
-                            view! { <A href=shelf.home() attr:class=UNDERLINED>{format!("All {} templates", shelf.count())}</A> }.into_any()
-                        } else {
-                            view! {
-                                <A href=shelf.path(gallery) attr:class=UNDERLINED>
-                                    {format!("All {} {} {}", gallery.entries().count(), gallery.title.to_lowercase(), shelf.nouns())}
-                                </A>
-                            }
-                            .into_any()
-                        }}
+                        <A href=shelf.path(gallery) attr:class=UNDERLINED>
+                            {format!("All {} {} {}", gallery.entries().count(), gallery.title.to_lowercase(), shelf.nouns())}
+                        </A>
                     </p>
                 </Section>
             </main>
@@ -703,14 +647,14 @@ fn GallerySourceFiles(files: &'static [gallery_additions::SourceFile]) -> impl I
     }
 }
 
-/// One example, block or template on its own in the whole window, at
+/// One example or block on its own in the whole window, at
 /// `/view/<section>/<slug>`: what the preview's "Open in a new tab" opens.
 #[component]
 pub(super) fn Alone() -> impl IntoView {
     let params = use_params_map();
     move || {
         let (home, slug) = params.with(|p| (format!("/{}", p.get("shelf").unwrap_or_default()), p.get("slug").unwrap_or_default()));
-        let found = [Shelf::Examples, Shelf::Blocks, Shelf::Templates]
+        let found = [Shelf::Examples, Shelf::Blocks]
             .into_iter()
             .find(|shelf| shelf.home() == home)
             .and_then(|shelf| Some((shelf, shelf.at(&slug)?)));
@@ -719,8 +663,8 @@ pub(super) fn Alone() -> impl IntoView {
         };
         let (slug, title, _, _) = gallery.entries().nth(at).expect("example returned by Shelf::at");
         document().set_title(&format!("{title} · {NAME}"));
-        // An example is small, so it sits in the middle; a block or a
-        // template is page-wide, so it starts at the top.
+        // An example is small, so it sits in the middle; a block is
+        // page-wide, so it starts at the top.
         let stage = if shelf == Shelf::Examples && !gallery.is_full_page() { "@container flex min-h-dvh items-center justify-center p-8" } else { "@container min-h-dvh" };
         let language = rtl_catalog::has_language_choice(gallery.doc(slug), slug)
             .then(|| RwSignal::new(rtl_catalog::initial_language()));
@@ -791,17 +735,6 @@ pub(super) fn ShelfSidebar(shelf: Shelf) -> impl IntoView {
                     let whole = Memo::new(move |_| needle.with(|n| name.contains(n)));
                     let shown = Memo::new(move |_| needle.with(|n| matches(gallery, n) > 0));
                     let is_open = move || if filtering.get() { shown.get() } else { open.get() == Some(gallery.slug) };
-                    if shelf == Shelf::Templates {
-                        return view! {
-                            <div class:hidden=move || !shown.get()>
-                                <A href=shelf.path(gallery) attr:class=NAV_LINK>
-                                    <Icon d=LAYOUT_TEMPLATE />
-                                    {gallery.title}
-                                </A>
-                            </div>
-                        }
-                        .into_any();
-                    }
                     view! {
                         <details class="group lg:mb-1" class:hidden=move || !shown.get() open=is_open>
                             <summary
@@ -868,7 +801,7 @@ mod tests {
         for gallery in GALLERIES.iter().filter(|gallery| !gallery.is_full_page() && !gallery.examples.is_empty()) {
             assert!(DOCS.iter().any(|doc| doc.slug == gallery.slug), "{}: no such component page", gallery.slug);
         }
-        for (shelf, galleries) in [("examples", GALLERIES), ("blocks", BLOCK_GALLERIES), ("templates", TEMPLATE_GALLERIES)] {
+        for (shelf, galleries) in [("examples", GALLERIES), ("blocks", BLOCK_GALLERIES)] {
             for gallery in galleries {
                 for (id, ..) in gallery.entries() {
                     assert!(!snippet(gallery.source_for(id).source, id).is_empty(), "{shelf}/{id}: missing snippet");
