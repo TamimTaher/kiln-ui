@@ -99,4 +99,6 @@ Kiln UI builds on two MIT-licensed projects, with thanks to their authors:
 
 Keep the [third-party notices](THIRD-PARTY-NOTICES.md) with any code you copy from this repository. Kiln UI is not affiliated with either project.
 
+[shadcn.io](https://www.shadcn.io), an independent project separate from shadcn/ui, inspired many of the blocks, text effects and backgrounds. Kiln UI is not affiliated with it.
+
 Keep the [icon notices](LICENSES-ANIMATED-ICONS.md) with the corresponding Lucide, Feather and Hugeicons assets. Hanken Grotesk is distributed under the [SIL Open Font License 1.1](fonts/OFL.txt). The sample mountain landscape was generated for this project with OpenAI image generation. The looping ink texture is procedural. External content remains subject to its providers' terms.
